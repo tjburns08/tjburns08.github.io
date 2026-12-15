@@ -609,6 +609,41 @@ Automated gating (autogating) has been a topic of discussion for many years, but
 * AI-Assisted Bioinformatics
 #+HTML: <a href="#top">Back to top</a>
 Posts about LLMs and agents as analysis tools: pipeline generation, annotation, interpretation, prompt scripting, and failure modes.
+** Do 20 AI gating runs pick the same cells?
+December 15, 2026
+
+In my last post, I showed that AI agents can do manual gating. That got me wondering how consistent they are when they gate flow or mass cytometry data.
+
+So I gave an AI agent the same cytometry plot 20 times and asked it to draw one gate.
+
+In 16 runs, it selected about 12–18% of the cells. In the other four, it selected 46–50%. Nothing in between.
+
+Methods and extended results:
+
+I fixed a CD4-enriched parent population of 78,456 cells. I gave 20 fresh Codex sessions the same CCR7 vs. CD45RA plot and the same instructions to draw the final gate for CD4 central memory cells.
+
+Watch the left edge of the gate as the GIF cycles through all 20 runs.
+
+On the right, I colored each cell by the percentage of runs that included it. All 20 gates agreed on a core of 8,949 cells. But see that orange region along the bottom? There were 23,028 cells that all four larger gates included and all 16 smaller gates left out.
+
+I picked this example because it was especially variable. Other gates were much more consistent. I also tried a handful of ways to display cell density and found that the gating decisions varied with the display. The 20 runs shown here all used the same display.
+
+One limitation here for future work: I did not have a "ground truth" on this gate, so agreement between agents does not necessarily correspond to truth.
+
+Discussion:
+
+This reminds me of my work on cluster stability, which I’ve posted about over the past few years. It also reminds me of more recent work I've posted about on here, where I asked LLMs to build a CyTOF analysis pipeline over and over again, looking for differences in design choices.
+
+In both cases, you can get a very convincing result on the first try. But how much of that result holds up when you repeat the analysis? And which cells change groups?
+
+That’s why I’d want to see both the spread in population frequencies and a map of where the gates disagree.
+
+If you’re building AI into cytometry software, what do you tell a customer who runs the same sample twice and gets two different answers?
+
+I’ve been spending a lot of time thinking about these questions, both in my own research and in my consulting work. If you’re working through a question like this ahead of a product launch, I would be happy to chat.
+
+#+ATTR_HTML: :alt Twenty gates on the same CCR7 vs. CD45RA plot, alongside a map of how often each cell was selected.
+[[file:images/TR004_B_capped_fresh.gif]]
 ** [[https://lnkd.in/p/dknFp4iF][Claude Code builds gating interface and does manual gating]]
 September 25, 2026
 
